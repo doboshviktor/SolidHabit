@@ -1,0 +1,7 @@
+{
+  "all": true,
+  "sourceMap": false,
+  "include": ["src/components/**/*.jsx"],
+  "extension": [".jsx"],
+  "reporter": ["text", "html", "json-summary"]
+}

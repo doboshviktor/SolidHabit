@@ -7,6 +7,7 @@
     "test": "cypress run --component",
     "test:coverage": "cypress run --component && nyc check-coverage --lines 87 --statements 87",
     "test:open": "cypress open --component",
+    "test:e2e": "start-server-and-test 'vite --host localhost' http://localhost:5173 'cypress run --e2e'",
     "dev": "vite",
     "server": "node backend/index.js",
     "server:dev": "nodemon backend/index.js",
@@ -38,6 +39,7 @@
     "lint-staged": "^17.6.0",
     "nyc": "^18.0.0",
     "prettier": "^3.9.9",
+    "start-server-and-test": "^3.0.13",
     "vite": "^8.3.0"
   },
   "lint-staged": {

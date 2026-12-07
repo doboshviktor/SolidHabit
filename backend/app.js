@@ -37,6 +37,32 @@ app.post('/api/auth/login', jsonParser, (req, res) => {
   }
 });
 
+app.post('/api/auth/register', jsonParser, (req, res) => {
+  const name = String(req.body.name || '').trim();
+  const password = String(req.body.password || '');
+  if (!name || !password) return res.status(400).json({ message: 'Name and password are required' });
+  if (users.some((user) => user.name.toLowerCase() === name.toLowerCase())) {
+    return res.status(409).json({ message: 'This name is already taken' });
+  }
+
+  const newUser = {
+    id: Math.max(0, ...users.map((user) => user.id)) + 1,
+    name,
+    password,
+    nickname: name,
+    email: '',
+    country: '',
+    balance: 1000,
+  };
+  try {
+    fs.writeFileSync(path.join(__dirname, 'constants', 'users.js'), `module.exports = ${JSON.stringify([...users, newUser], null, 2)};\n`);
+    users.push(newUser);
+    res.status(201).json({ success: true });
+  } catch {
+    res.status(500).json({ message: 'Could not save user' });
+  }
+});
+
 app.get('/api/users', (req, res) => {
   const safeUsers = users.map((u) => {
     const userSafe = { ...u };

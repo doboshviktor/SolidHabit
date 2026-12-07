@@ -4,15 +4,34 @@ import { useAuth } from '../../hooks';
 import Card from '../../components/Card/Card';
 import Button from '../../components/Button/Button';
 import styles from './Landing.module.css';
+import { API_URL } from '../../api';
 
 function Landing() {
   const navigate = useNavigate();
   const { login, error, isAuthenticated } = useAuth();
   const [name, setName] = useState('');
   const [password, setPassword] = useState('');
+  const [registering, setRegistering] = useState(false);
+  const [registerError, setRegisterError] = useState('');
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (registering) {
+      try {
+        const response = await fetch(`${API_URL}/api/auth/register`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, password }),
+        });
+        if (!response.ok) {
+          setRegisterError((await response.json()).message);
+          return;
+        }
+      } catch {
+        setRegisterError('Could not connect to server');
+        return;
+      }
+    }
     const success = await login(name, password);
     if (success) {
       navigate('/dashboard');
@@ -61,11 +80,14 @@ function Landing() {
               required
             />
 
-            {error && <p className={styles.errorMessage}>{error}</p>}
+            {(registering ? registerError : error) && <p className={styles.errorMessage}>{registering ? registerError : error}</p>}
 
             <Button type="submit" className={styles.submitBtn}>
-              Sign In
+              {registering ? 'Create Account' : 'Sign In'}
             </Button>
+            <button type="button" onClick={() => { setRegistering(!registering); setRegisterError(''); }}>
+              {registering ? 'Sign In' : 'Create Account'}
+            </button>
           </form>
         </Card>
       </div>

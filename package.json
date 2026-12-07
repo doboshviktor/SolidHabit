@@ -13,8 +13,7 @@
     "server:dev": "nodemon backend/index.js",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview",
-    "prepare": "husky"
+    "preview": "vite preview"
   },
   "dependencies": {
     "react": "^19.2.8",

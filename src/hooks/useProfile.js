@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useFetch } from './useFetch';
 import { useAuth } from './useAuth';
 import { mockUser } from '../utils';
+import { API_URL } from '../api';
 
 export function useProfile(userId = null) {
   const { user: authUser } = useAuth();
@@ -11,11 +12,11 @@ export function useProfile(userId = null) {
   const itemsKey = `marketplace_items_${authUser?.id}`;
 
   const { data: serverOtherUser, loading: otherUserLoading } = useFetch(
-    isOtherUser ? `http://localhost:5000/api/users/${userId}` : null
+    isOtherUser ? `${API_URL}/api/users/${userId}` : null
   );
 
   const { data: serverOtherHistory, loading: otherHistoryLoading } = useFetch(
-    isOtherUser ? `http://localhost:5000/api/users/${userId}/history` : null
+    isOtherUser ? `${API_URL}/api/users/${userId}/history` : null
   );
 
   const [myProfile, setMyProfile] = useState(() => {
@@ -34,7 +35,7 @@ export function useProfile(userId = null) {
   }));
 
   const { data: fetchedItems, loading: itemsLoading, error: itemsError } = useFetch(
-    'http://localhost:5000/api/marketplace'
+    `${API_URL}/api/marketplace`
   );
 
   const [localItemsState, setLocalItemsState] = useState(() => {
@@ -80,7 +81,7 @@ export function useProfile(userId = null) {
         description,
       };
 
-      fetch('http://localhost:5000/api/marketplace/add', {
+      fetch(`${API_URL}/api/marketplace/add`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

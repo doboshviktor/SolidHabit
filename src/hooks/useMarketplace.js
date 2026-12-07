@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { useFetch } from './useFetch';
 import { useAuth } from './useAuth';
+import { API_URL } from '../api';
 
 export function useMarketplace() {
-  const { data: serverItems, loading, error } = useFetch('http://localhost:5000/api/marketplace');
+  const { data: serverItems, loading, error } = useFetch(`${API_URL}/api/marketplace`);
   const { user, balance, updateBalance } = useAuth();
 
   const [boughtIds, setBoughtIds] = useState(() => {

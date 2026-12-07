@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { useFetch } from './useFetch';
 import { useAuth } from './useAuth';
+import { API_URL } from '../api';
 
 export function useProofs() {
   const { user } = useAuth();
-  const { data: serverProofs, loading, error } = useFetch('http://localhost:5000/api/proofs');
+  const { data: serverProofs, loading, error } = useFetch(`${API_URL}/api/proofs`);
   const [localProofs, setLocalProofs] = useState(null);
 
   const proofs = localProofs ?? (serverProofs || []);
@@ -22,7 +23,7 @@ export function useProofs() {
       habitTitle,
     };
 
-    fetch('http://localhost:5000/api/proofs/request', {
+    fetch(`${API_URL}/api/proofs/request`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body),
@@ -35,7 +36,7 @@ export function useProofs() {
   };
 
   const respondProof = (requestId, proofText) => {
-    fetch('http://localhost:5000/api/proofs/respond', {
+    fetch(`${API_URL}/api/proofs/respond`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ requestId, proofText, status: 'approved' }),

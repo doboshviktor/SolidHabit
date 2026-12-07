@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { useFetch } from './useFetch';
 import { mockFriends } from '../utils';
+import { API_URL } from '../api';
 
 export function useNetwork() {
-  const { data: allUsers, loading, error } = useFetch('http://localhost:5000/api/users');
+  const { data: allUsers, loading, error } = useFetch(`${API_URL}/api/users`);
 
   const [friends, setFriends] = useState(() => {
     const saved = localStorage.getItem('friends');

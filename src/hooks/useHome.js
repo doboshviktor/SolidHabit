@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { useFetch } from './useFetch';
 import { useAuth } from './useAuth';
+import { API_URL } from '../api';
 
 export function useHome() {
-  const { data: fetchedHabits, loading: habitsLoading, error: habitsError } = useFetch('http://localhost:5000/api/habits');
-  const { data: serverHistory, loading: historyLoading, error: historyError } = useFetch('http://localhost:5000/api/habits/history');
+  const { data: fetchedHabits, loading: habitsLoading, error: habitsError } = useFetch(`${API_URL}/api/habits`);
+  const { data: serverHistory, loading: historyLoading, error: historyError } = useFetch(`${API_URL}/api/habits/history`);
   const { balance, updateBalance } = useAuth();
 
   const [localHabits, setLocalHabits] = useState(() => {
@@ -36,7 +37,7 @@ export function useHome() {
     }
     setLocalHistory(newHist);
 
-    fetch('http://localhost:5000/api/habits/history', {
+    fetch(`${API_URL}/api/habits/history`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ date: today, completedCount, totalCount }),

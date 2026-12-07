@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { AuthContext } from './auth-context-def';
+import { API_URL } from '../api';
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(() => {
@@ -27,7 +28,7 @@ export function AuthProvider({ children }) {
 
   const login = (name, password) => {
     setError(null);
-    return fetch('http://localhost:5000/api/auth/login', {
+    return fetch(`${API_URL}/api/auth/login`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
